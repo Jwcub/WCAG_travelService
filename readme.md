@@ -25,7 +25,7 @@ Webbplatsen har utvecklats utifrån W3C:s riktlinjer för tillgänglighet och ve
 - **Semantisk HTML & dokumentstruktur:** Byggd med semantiska HTML-element, konsekvent fallande rubrikordning och alternativa texter för bilder.
 - **Skärmläsarstöd & WAI-ARIA:** Samtliga formulärfält har kopplade etiketter (`<label>`), kompletterat med visuellt dolda etiketter för skärmläsare där visuell etikett utelämnats (exempelvis i sökfältet) samt WAI-ARIA för interaktiva komponenter.
 - **Tangentbordsnavigering:** Fullt navigerbar med tangentbord (tabbning) samt flera parallella navigationsvägar genom webbplatsen.
-- **Kontrast, typografi & klickytor:** God färgkontrast mellan text och bakgrund, relativa textmått som stöder textförstorning samt väl tilltagna knappstorlekar för motorisk tillgänglighet.
+- **Kontrast, typografi & klickytor:** God färgkontrast mellan text och bakgrund, relativa textmått som stöder textförstorning samt väl tilltagna knappstorlekar för motorisk tillgänglighet. Textbredden är begränsad till maximalt 60 tecken per rad (`60ch`) i enlighet med riktlinjerna för god läsbarhet (WCAG 1.4.8), vilket gör det lättare att följa textrader för användare med exempelvis dyslexi eller nedsatt syn.
 - **Formulär & felhantering:** Stöd för `autocomplete` i formulärfält och tydliga felmeddelanden vid utelämnade obligatoriska fält.
 - **Klarspråk & kognitiv avlastning:** Koncist, lättförståeligt språk och tydlig uppdelning mellan funktioner (exempelvis separering av bokningsflödet och hantering av sparade adresser) för att undvika informationsöverflöd.
 
