@@ -2,6 +2,8 @@
 
 En webbplats för bokning av färdtjänst utvecklad inom kursen **DT068G – Webbanvändbarhet** vid Mittuniversitetet. Syftet med projektet var att skapa en användarvänlig och tillgänglig bokningstjänst utifrån W3C:s riktlinjer för tillgänglighet (WCAG) samt att identifiera och åtgärda användbarhetsbrister genom en iterativ utvecklingsprocess.
 
+Länk till webblats: https://fardtjanst-wcag.netlify.app/aterkommande-resa.html
+
 > **Om anonymisering:** Webbplatsen utformades ursprungligen utifrån en svensk kommuns webbstruktur, men har anonymiserats i detta repository för att kunna visas publikt i portfolio-syfte.
 
 ---
