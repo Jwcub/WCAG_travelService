@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboration 4 - Färdtjänst</title>
+    <meta name="description" content="Laboration för att öva på att tillgänglighetsanpassa webbplats">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Display:wght@100..900&family=Noto+Serif:wght@100..900&display=swap" media="print" onload="this.media='all'">
+
+    <link rel="preload" href="https://kit.fontawesome.com/217763ab17.js" as="script">
+    <script src="https://kit.fontawesome.com/217763ab17.js" crossorigin="anonymous" defer></script>
+
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <!-- Översta verktygsfält i header -->
+        <div class="wrapper top-bar">
+            <a href="#" class="top-bar__logo" title="Till startsidan för kommunal service"><img src="images/kvarvik_logo.svg" alt="Kvarnvik kommun – startsida" width="150" height="60"></a>
+
+            <a href="#" class="top-bar__link top-bar__link--back"><span aria-hidden="true" class="fa-solid fa-arrow-left-long icon-margin-right-xs"></span><span>Till startsida</span></a>
+            <a href="#" class="top-bar__link top-bar__link--utility">Driftstörningar</a>
+            <a href="#" class="top-bar__link top-bar__link--utility">Våra andra webbplatser</a>
+            <a href="#" class="top-bar__link top-bar__link--utility"><span aria-hidden="true" class="fa-solid fa-earth-europe icon-margin-right-xs"></span><span>Översätt/Translate</span></a>
+            <a href="#" class="top-bar__link top-bar__link--utility"><span aria-hidden="true" class="fa-solid fa-volume-high icon-margin-right-xs"></span><span>Lyssna</span></a>
+        </div>
+
+        <!-- Header main -->
+        <div class="wrapper header__main">
+            <div class="header__logo header__logo--primary">
+                <a href="#" class="header__logo-link" title="Till startsidan för kommunal service"><img src="images/kvarvik_logo.svg" class="header__logo-img" alt="Kvarnvik kommun – startsida" width="200" height="80"></a>
+            </div>
+
+            <div class="header__mobile-utility">
+                <a href="" class="header__mobile-utility-link">Driftstörningar</a>
+                <a href="" class="header__mobile-utility-link"><span aria-hidden="true" class="fa-solid fa-volume-high icon-margin-right"></span><span>Lyssna</span></a>
+            </div>
+
+            <!-- Huvudnavigation -->
+            <nav class="header__nav" aria-label="Huvudmeny">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a class="header__nav-link" href="">Utbildning och barnomsorg <i class="fa-solid fa-angle-down" aria-hidden="true"></i></a></li>
+                    <li class="header__nav-item header__nav-item--active"><a aria-current="page" class="header__nav-link" href="">Stöd och omsorg <i class="fa-solid fa-angle-down" aria-hidden="true"></i></a></li>
+                    <li class="header__nav-item"><a class="header__nav-link" href="">Uppleva och göra <i class="fa-solid fa-angle-down" aria-hidden="true"></i></a></li>
+                    <li class="header__nav-item"><a class="header__nav-link" href="">Bygga, bo och miljö <i class="fa-solid fa-angle-down" aria-hidden="true"></i></a></li>
+                    <li class="header__nav-item"><a class="header__nav-link" href="">Trafik och resor <i class="fa-solid fa-angle-down" aria-hidden="true"></i></a></li>
+                    <li class="header__nav-item"><a class="header__nav-link" href="">Kommun och politik <i class="fa-solid fa-angle-down" aria-hidden="true"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Mobilnavigation -->
+        <div class="mobile-nav">
+                <div class="mobile-nav__button-area">
+                    <button id="search-button" aria-expanded="false" aria-controls="mobile-search-area" class="mobile-nav__button mobile-nav__button--search">
+                        <span>Sök</span>
+                        <i class="fa-solid fa-search" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="mobile-nav__button-area">
+                    <button id="menu-button" aria-expanded="false" aria-controls="mobile-menu" class="mobile-nav__button">
+                        <span>Meny</span>
+                        <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+            <div id="mobile-nav__dropdown-area">
+                <div id="mobile-search-area" class="mobile-nav__dropdown mobile-nav__dropdown--search">
+                    <form role="search" class="header__mobile__search-container">
+                            <label for="mobile-search" class="sr-only">Sök: </label>
+                            <input name="q" id="mobile-search" type="text" class="mobile-nav__dropdown-searchbar-input" placeholder="Vad söker du?" autocomplete="off">
+                            <button class="mobile-nav__dropdown-searchbar__button" type="submit"><span>Sök</span> <span aria-hidden="true" class="fa-solid fa-magnifying-glass"></span></button>
+                    </form>
+                </div>
+
+                <div id="mobile-menu" class="mobile-nav__dropdown mobile-nav__dropdown--menu">
+                    <nav aria-label="Mobilmeny">
+                        <ul class="mobile-nav__menu">
+                            <li class="mobile-nav__menu-item"><a class="mobile-nav__menu-link" href=""><span>Utbildning och barnomsorg</span> <span aria-hidden="true" class="fa-solid fa-plus"></span></a></li>
+                            <li class="mobile-nav__menu-item mobile-nav__menu-item--active"><a aria-current="page" class="mobile-nav__menu-link" href=""><span>Stöd och omsorg</span> <span aria-hidden="true" class="fa-solid fa-plus"></span></a></li>
+                            <li class="mobile-nav__menu-item"><a class="mobile-nav__menu-link" href=""><span>Uppleva och göra</span> <span aria-hidden="true" class="fa-solid fa-plus"></span></a></li>
+                            <li class="mobile-nav__menu-item"><a class="mobile-nav__menu-link" href=""><span>Bygga, bo och miljö</span> <span aria-hidden="true" class="fa-solid fa-plus"></span></a></li>
+                            <li class="mobile-nav__menu-item"><a class="mobile-nav__menu-link" href=""><span>Trafik och resor</span> <span aria-hidden="true" class="fa-solid fa-plus"></span></a></li>
+                            <li class="mobile-nav__menu-item"><a class="mobile-nav__menu-link" href=""><span>Kommun och politik</span> <span aria-hidden="true" class="fa-solid fa-plus"></span></a></li> 
+                        </ul>
+                    </nav>
+                    
+                    <div class="mobile-nav__menu-toolbar">
+                        <a href=""><span aria-hidden="true" class="fa-solid fa-earth-americas icon-margin-right"></span><span>Översätt/translate</span></a>
+                        <a href=""><span aria-hidden="true" class="fa-solid fa-id-badge icon-margin-right"></span><span>Kontakt</span></a>
+                        <a href=""><span aria-hidden="true" class="fa-solid fa-circle-plus icon-margin-right"></span><span>Våra andra webbplatser</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sökfält -->
+        <div class="header__searcharea-bg">
+            <div class="wrapper header__searcharea">
+                <form role="search" class="header__search-container">
+                    <label for="search" class="sr-only">Sök: </label>
+                    <input name="q" id="search" type="text" class="header__search-bar--input" placeholder="Vad söker du?" autocomplete="off">
+                    <button class="header__search-bar--button" type="submit"><span>Sök</span> <span aria-hidden="true" class="fa-solid fa-magnifying-glass"></span></button>
+                </form>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Brödsmulor -->
+    <nav class="breadcrumbs" aria-label="Brödsmulor">
+        <span class="breadcrumbs__label">Du är här:</span>
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a href="#">Startsida</a></li>
+            <li class="breadcrumbs__item"><a href="#">Stöd och omsorg</a></li>
+            <li class="breadcrumbs__item"><a href="#">Resor, transporter och besök</a></li>
+            <li class="breadcrumbs__item"><a href="index.html">Färdtjänst</a></li>
+            <li class="breadcrumbs__item"><a href="mina-resor.html">Mina resor</a></li>
+            <li class="breadcrumbs__item" aria-current="page">Boka återkommande resa</li>
+        </ol>
+    </nav>
+
+    <!-- Sidinnehåll -->
+    <div class="wrapper content">
+
+        <!-- Sidofält -->
+        <aside class="sidebar">
+            <nav aria-label="färdtjänst-meny">
+                <ul class="sidebar__page-nav">
+                    <li class="sidebar__page-nav--list-item sidebar__page-nav--title">
+                        <a href="index.html" class="sidebar__page-nav--link sidebar__page-nav--title-link"><span>Färdtjänst</span></a>
+                    </li>
+                    <li class="sidebar__page-nav--list-item sidebar__page-nav--list-item-active">
+                        <a href="boka-resa.html" class="sidebar__page-nav--link"><span class="fa-solid fa-van-shuttle" aria-hidden="true"></span><span>Boka resa</span></a>
+                    </li>
+                    <li class="sidebar__page-nav--list-item">
+                         <a href="mina-resor.html" class="sidebar__page-nav--link"><span class="fa-solid fa-calendar" aria-hidden="true"></span><span>Mina resor</span></a>
+                    </li>
+                    <li class="sidebar__page-nav--list-item">
+                        <a href="mitt-konto.html" class="sidebar__page-nav--link"><span class="fa-solid fa-user" aria-hidden="true"></span><span>Mitt konto</span></a>
+                    </li>
+                    <li class="sidebar__page-nav--list-item">
+                        <a href="logga-in.html" class="sidebar__page-nav--link"><span class="fa-solid fa-lock" aria-hidden="true"></span><span>Logga ut</span></a>
+                    </li>
+                 </ul>
+            </nav>
+        </aside>
+
+        <!-- Boka resa -->
+        <main class="main--w80ch" id="booking-content">
+            <h1 id="title--book-journey">Boka åter&shy;kommande resa</h1>
+           
+            <form id="booking" class="booking">
+
+                <!-- Välja plats att resa från och till  -->
+                <section class="contentbox">
+                    <h2>Var vill du åka?</h2>
+
+                    <div class="contentbox__flexbox booking__destination">
+                        <div class="contentbox__flexitem--full">
+                            <label for="booking-from">Från adress:</label><br>
+                            <div class="form-wrap">
+                                <i class="fa-solid fa-location-pin form-icon" aria-hidden="true"></i>
+                                <input type="text" id="booking-from" name="booking-from" autocomplete="section-from street-address" placeholder="Gata och stad..." required>
+                            </div>
+                        </div>
+
+                        <fieldset id="saved-from" class="contentbox__flexitem--full booking__saved-travels">
+                            <button type="button" class="booking__saved-button" value="(Hem) Repslagargatan 13, 686 31 Kvarnvik">Hem</button>
+                            <button type="button" class="booking__saved-button" value="(Simon) Södra Såneby 39, 686 94 Rottneros">Simon</button>
+                            <button type="button" class="booking__saved-button" value="(Astrid) Vinbärsgatan 22D, 68635 Kvarnvik">Astrid</button>
+                            <button type="button" class="booking__saved-button" value="(Frisören) Solskensgatan 2, 68632 Kvarnvik">Frisören</button>
+                        </fieldset>
+
+                        <div class="contentbox__flexitem--full">
+                            <label for="booking-to">Till adress:</label><br>
+                            <div class="form-wrap">
+                                <i class="fa-solid fa-location-pin form-icon" aria-hidden="true"></i>
+                                <input type="text" id="booking-to" name="booking-to" autocomplete="section-to street-address" placeholder="Gata och stad..." required>
+                                </div>
+                        </div>
+
+                        <fieldset id="saved-to" class="contentbox__flexitem--full booking__saved-travels">
+                            <button type="button" class="booking__saved-button" value="(Hem) Repslagargatan 13, 686 31 Kvarnvik">Hem</button>
+                            <button type="button" class="booking__saved-button" value="(Simon) Södra Såneby 39, 686 94 Rottneros">Simon</button>
+                            <button type="button" class="booking__saved-button" value="(Astrid) Vinbärsgatan 22D, 68635 Kvarnvik">Astrid</button>
+                            <button type="button" class="booking__saved-button" value="(Frisören) Solskensgatan 2, 68632 Kvarnvik">Frisören</button>
+                        </fieldset>
+                    </div>
+                </section>
+
+                <!-- Välja tid och datum för avresa -->
+                <section class="contentbox">
+                    <h2>Vilka dagar vill du resa?</h2>
+
+                        <div class="contentbox__flexitem--full flexitem--margin-bottom">
+                            <span>Om du inte önskar returresa, lämna tidfältet tomt.</span>
+                        </div>
+
+                        <div class="contentbox__flexitem--full flexitem--margin-bottom">
+                            <div class="day-row">
+                                <strong>Välj dag</strong>
+                                <strong>Tid för avresa</strong>
+                                <strong>Tid för retur</strong>
+                            </div>
+
+                            <div class="day-row">
+                                <label class="day-label">
+                                    <input type="checkbox">
+                                    <span>måndag</span>
+                                </label>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                            </div>
+
+                            <div class="day-row">
+                                <label class="day-label">
+                                    <input type="checkbox">
+                                    <span>tisdag</span>
+                                </label>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                            </div>
+
+                            <div class="day-row">
+                                <label class="day-label">
+                                    <input type="checkbox">
+                                    <span>onsdag</span>
+                                </label>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                            </div>
+
+                            <div class="day-row">
+                                <label class="day-label">
+                                    <input type="checkbox">
+                                    <span>torsdag</span>
+                                </label>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                            </div>
+
+                            <div class="day-row">
+                                <label class="day-label">
+                                    <input type="checkbox">
+                                    <span>fredag</span>
+                                </label>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                            </div>
+
+                            <div class="day-row">
+                                <label class="day-label">
+                                    <input type="checkbox">
+                                    <span>lördag</span>
+                                </label>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                            </div>
+
+                            <div class="day-row">
+                                <label class="day-label">
+                                    <input type="checkbox">
+                                    <span>söndag</span>
+                                </label>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                                <div class="form-wrap">
+                                    <i class="fa-solid fa-clock form-icon" aria-hidden="true"></i>
+                                    <input type="time" class="time-input">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contentbox__flexbox  booking__departure">
+                        <div class="contentbox__flexitem--2">
+                            <label for="reacurrent-start">Start vecka: (vecka, år)</label><br>
+                            <div class="form-wrap">
+                                <i class="fa-solid fa-calendar form-icon" aria-hidden="true"></i>
+                                <input type="week" id="reacurrent-start" name="reacurrent-start" required>
+                            </div>
+                        </div>
+
+                        <div class="contentbox__flexitem--2">
+                            <label for="reacurrent-end">Slut vecka: (vecka, år)</label><br>
+                            <div class="form-wrap">
+                                <i class="fa-solid fa-calendar form-icon" aria-hidden="true"></i>
+                                <input type="week" id="reacurrent-end" name="reacurrent-end" required>
+                            </div>
+                        </div>
+
+                        <div class="contentbox__flexitem--2">
+                            <label for="reacurrent-frequency">Upprepa resa:</label><br>
+                            <select id="reacurrent-frequency" class="reacurrent-frequency-input" name="reacurrent-frequency">
+                                <option value="varje vecka">Varje vecka</option>
+                                <option value="varannan vecka">Varannan vecka</option>
+                                <option value="var tredje vecka">Var tredje vecka</option>
+                                <option value="var fjärde vecka">Var fjärde vecka</option>
+                            </select>
+                        </div>
+
+                </section>
+
+
+
+                <!-- Returresa  -->
+                <section id="return-area" class="contentbox">
+                    <h2>Returresa</h2>
+
+                    <div class="contentbox__flexbox  booking__return">
+                        <div class="contentbox__flexitem--2">
+                            <label for="return-date">Datum:</label><br>
+                            <input type="date" id="return-date" name="return-date" min="2026-01-01" max="2026-12-31">
+                        </div>
+
+                        <div class="contentbox__flexitem--2">
+                            <label for="return-time">Tid:</label><br>
+                            <input type="time" id="return-time" name="return-time">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hjälpmedel och tillval  -->
+                <section class="contentbox">
+                    <h2>Hjälpmedel och tillval</h2>
+
+                     <div class="contentbox__flexbox booking__aid">
+                        <div class="contentbox__flexitem--full">
+                            <label class="booking__checkbox">
+                                <input type="checkbox" id="rollator" name="booking-aid" value="rollator">
+                                <span>Rollator</span>
+                            </label>
+                        </div>
+
+                        <div class="contentbox__flexitem--full">
+                            <label class="booking__checkbox">
+                                <input type="checkbox" id="barhjalp" name="booking-aid" value="bärhjälp">
+                                <span>Bärhjälp</span>
+                            </label>
+                        </div>
+
+                        <div class="contentbox__flexitem--full">
+                            <label class="booking__checkbox">
+                                <input type="checkbox" id="upphamtning" name="booking-aid" value="upphämtning vid dörr">
+                                <span>Upphämtning vid dörr</span>
+                            </label>
+                        </div>
+
+                        <div class="contentbox__flexitem--full">
+                            <label class="booking__checkbox">
+                                <input type="checkbox" id="egenbil" name="booking-aid" value="egen bil">
+                                <span>Egen bil</span>
+                            </label>
+                        </div>
+
+                        <div class="contentbox__flexitem--full">
+                            <select id="ledsagare" name="ledsagare">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <label for="ledsagare">Ledsagare</label>
+                        </div>
+
+                        <div class="contentbox__flexitem--full">
+                            <select id="medresenar" name="medresenar">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <label for="medresenar">Medresenärer</label>
+                        </div>
+                     </div>
+                </section>
+
+                <!-- Meddelande till chaufför -->
+                <section class="contentbox">
+                    <h2>Meddelande till chaufför</h2>
+
+                    <div class="contentbox__flexbox booking__message">
+                        <div class="contentbox__flexitem--full">
+                            <label for="avresa-meddelande">Meddelande:</label>
+                            <textarea id="booking-message" name="avresa-meddelande" placeholder="Till exempel portkod eller färdbeskrivning."></textarea> 
+                        </div>
+                        <div class="contentbox__flexitem--full">
+                            <label class="booking__checkbox">
+                                <input type="checkbox" id="spara-meddelande" name="spara-meddelande" value="Spara meddelande">
+                                <span>Spara meddelande till nästa resa</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gå vidare knapp  -->
+                <button type="submit" id="booking-button" class="button--green"><i class="fa-solid fa-plus icon-margin-right" aria-hidden="true"></i> <span class="icon-margin-right">Lägg till återkommande resa</span></button>
+            </form>
+
+            <div id="confirm-booking">
+                <!-- DOM-manipulation Kontrollera bokningsdetaljer -->
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+            <div class="wrapper footer-row">
+                <div class="footer__popular-functions">
+                    <h3>Populära funktioner</h3>
+                    <div class="footer__content-links">
+                        <a href="">Öppettider och kontakt</a>
+                        <a href="">Självservice, e-tjänster</a>
+                        <a href="">Lediga jobb i Kvarnvik kommun</a>
+                        <a href="">Kalender, det händer i Kvarnvik</a>
+                        <a href="">A portal for new arrivals</a>
+                        <a href="">Tyck till eller lämna förslag</a>
+                    </div>
+                </div>
+
+                <div class="footer__contact">
+                    <h3>Hitta oss på</h3>
+                    <div class="footer__content-links">
+                        <a href="">Nyhetsbrevet Nyfiken på Kvarnvik</a>
+                        <a href="">Kvarnvikbloggen</a>
+                        <a href="">Facebook</a>
+                        <a href="">Instagram</a>
+                        <a href="">YouTube</a>
+                        <a href="">Kommunens intranät Bron</a>
+                    </div>
+                </div>
+
+                <div class="footer__about">
+                    <h3>Mer om Kvarnvik kommun</h3>
+                    <div class="footer__content-links">
+                        <a href="">Leva i Kvarnvik</a>
+                        <a href="">Politik och demokrati</a>
+                        <a href="">Budget och årsredovisningar</a>
+                        <a href="">Hållbarhetsarbete i kommunen</a>
+                        <a href="">Om webbplatsen</a>
+                        <a href="">Cookieinställningar</a>
+                        <a href="tillganglighet.html" class="footer__content-links--accessibility">Tillgänglighetsredogörelse</a>
+                    </div>
+                </div>
+            </div>
+        
+        <!-- Botten av sidfot -->
+        <div class="footer__bottom-row--green-bg">
+            <div class="wrapper footer__bottom-row">
+
+                <div class="footer__bottom-row--logo"><img src="images/kvarvik_logo-vit.svg" alt="" width="300" height="80" class="footer__bottom-row--logo-image"></div>
+
+                <div class="footer__bottom-row--vision"><span
+              >I Kvarnvik har vi vattnet i ryggen, skogen runt knuten och
+              blicken framåt. Så lyder visionen för kommunstrategin 2025-2040,
+              som visar vägen för hur vi vill att Kvarnviks kommun ska
+              utvecklas.</span
+            >/div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

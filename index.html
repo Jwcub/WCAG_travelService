@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboration 4 - Färdtjänst</title>
+    <meta
+      name="description"
+      content="Laboration för att öva på att tillgänglighetsanpassa webbplats"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Display:wght@100..900&family=Noto+Serif:wght@100..900&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+
+    <link
+      rel="preload"
+      href="https://kit.fontawesome.com/217763ab17.js"
+      as="script"
+    />
+    <script
+      src="https://kit.fontawesome.com/217763ab17.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <!-- Översta verktygsfält i header -->
+      <div class="wrapper top-bar">
+        <a
+          href="#"
+          class="top-bar__logo"
+          title="Till startsidan för kommunal service"
+          ><img
+            src="images/kvarvik_logo.svg"
+            alt="Kvarnvik kommun – startsida"
+            width="150"
+            height="60"
+        /></a>
+
+        <a href="#" class="top-bar__link top-bar__link--back"
+          ><span
+            aria-hidden="true"
+            class="fa-solid fa-arrow-left-long icon-margin-right-xs"
+          ></span
+          ><span>Till startsida</span></a
+        >
+        <a href="#" class="top-bar__link top-bar__link--utility"
+          >Driftstörningar</a
+        >
+        <a href="#" class="top-bar__link top-bar__link--utility"
+          >Våra andra webbplatser</a
+        >
+        <a href="#" class="top-bar__link top-bar__link--utility"
+          ><span
+            aria-hidden="true"
+            class="fa-solid fa-earth-europe icon-margin-right-xs"
+          ></span
+          ><span>Översätt/Translate</span></a
+        >
+        <a href="#" class="top-bar__link top-bar__link--utility"
+          ><span
+            aria-hidden="true"
+            class="fa-solid fa-volume-high icon-margin-right-xs"
+          ></span
+          ><span>Lyssna</span></a
+        >
+      </div>
+
+      <!-- Header main -->
+      <div class="wrapper header__main">
+        <div class="header__logo header__logo--primary">
+          <a
+            href="#"
+            class="header__logo-link"
+            title="Till startsidan för kommunal service"
+            ><img
+              src="images/kvarvik_logo.svg"
+              class="header__logo-img"
+              alt="Kvarnvik kommun – startsida"
+              width="200"
+              height="80"
+          /></a>
+        </div>
+
+        <div class="header__mobile-utility">
+          <a href="" class="header__mobile-utility-link">Driftstörningar</a>
+          <a href="" class="header__mobile-utility-link"
+            ><span
+              aria-hidden="true"
+              class="fa-solid fa-volume-high icon-margin-right"
+            ></span
+            ><span>Lyssna</span></a
+          >
+        </div>
+
+        <!-- Huvudnavigation -->
+        <nav class="header__nav" aria-label="Huvudmeny">
+          <ul class="header__nav-list">
+            <li class="header__nav-item">
+              <a class="header__nav-link" href=""
+                >Utbildning och barnomsorg
+                <i class="fa-solid fa-angle-down" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li class="header__nav-item header__nav-item--active">
+              <a aria-current="page" class="header__nav-link" href=""
+                >Stöd och omsorg
+                <i class="fa-solid fa-angle-down" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li class="header__nav-item">
+              <a class="header__nav-link" href=""
+                >Uppleva och göra
+                <i class="fa-solid fa-angle-down" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li class="header__nav-item">
+              <a class="header__nav-link" href=""
+                >Bygga, bo och miljö
+                <i class="fa-solid fa-angle-down" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li class="header__nav-item">
+              <a class="header__nav-link" href=""
+                >Trafik och resor
+                <i class="fa-solid fa-angle-down" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li class="header__nav-item">
+              <a class="header__nav-link" href=""
+                >Kommun och politik
+                <i class="fa-solid fa-angle-down" aria-hidden="true"></i
+              ></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Mobilnavigation -->
+      <div class="mobile-nav">
+        <div class="mobile-nav__button-area">
+          <button
+            id="search-button"
+            aria-expanded="false"
+            aria-controls="mobile-search-area"
+            class="mobile-nav__button mobile-nav__button--search"
+          >
+            <span>Sök</span>
+            <i class="fa-solid fa-search" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="mobile-nav__button-area">
+          <button
+            id="menu-button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="mobile-nav__button"
+          >
+            <span>Meny</span>
+            <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div id="mobile-nav__dropdown-area">
+          <div
+            id="mobile-search-area"
+            class="mobile-nav__dropdown mobile-nav__dropdown--search"
+          >
+            <form role="search" class="header__mobile__search-container">
+              <label for="mobile-search" class="sr-only">Sök: </label>
+              <input
+                id="mobile-search"
+                type="text"
+                class="mobile-nav__dropdown-searchbar-input"
+                placeholder="Vad söker du?"
+                autocomplete="off"
+              />
+              <button
+                class="mobile-nav__dropdown-searchbar__button"
+                type="submit"
+              >
+                <span>Sök</span>
+                <span
+                  aria-hidden="true"
+                  class="fa-solid fa-magnifying-glass"
+                ></span>
+              </button>
+            </form>
+          </div>
+
+          <div
+            id="mobile-menu"
+            class="mobile-nav__dropdown mobile-nav__dropdown--menu"
+          >
+            <nav aria-label="Mobilmeny">
+              <ul class="mobile-nav__menu">
+                <li class="mobile-nav__menu-item">
+                  <a class="mobile-nav__menu-link" href=""
+                    ><span>Utbildning och barnomsorg</span>
+                    <span aria-hidden="true" class="fa-solid fa-plus"></span
+                  ></a>
+                </li>
+                <li class="mobile-nav__menu-item mobile-nav__menu-item--active">
+                  <a aria-current="page" class="mobile-nav__menu-link" href=""
+                    ><span>Stöd och omsorg</span>
+                    <span aria-hidden="true" class="fa-solid fa-plus"></span
+                  ></a>
+                </li>
+                <li class="mobile-nav__menu-item">
+                  <a class="mobile-nav__menu-link" href=""
+                    ><span>Uppleva och göra</span>
+                    <span aria-hidden="true" class="fa-solid fa-plus"></span
+                  ></a>
+                </li>
+                <li class="mobile-nav__menu-item">
+                  <a class="mobile-nav__menu-link" href=""
+                    ><span>Bygga, bo och miljö</span>
+                    <span aria-hidden="true" class="fa-solid fa-plus"></span
+                  ></a>
+                </li>
+                <li class="mobile-nav__menu-item">
+                  <a class="mobile-nav__menu-link" href=""
+                    ><span>Trafik och resor</span>
+                    <span aria-hidden="true" class="fa-solid fa-plus"></span
+                  ></a>
+                </li>
+                <li class="mobile-nav__menu-item">
+                  <a class="mobile-nav__menu-link" href=""
+                    ><span>Kommun och politik</span>
+                    <span aria-hidden="true" class="fa-solid fa-plus"></span
+                  ></a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="mobile-nav__menu-toolbar">
+              <a href=""
+                ><span
+                  aria-hidden="true"
+                  class="fa-solid fa-earth-americas icon-margin-right"
+                ></span
+                ><span>Översätt/translate</span></a
+              >
+              <a href=""
+                ><span
+                  aria-hidden="true"
+                  class="fa-solid fa-id-badge icon-margin-right"
+                ></span
+                ><span>Kontakt</span></a
+              >
+              <a href=""
+                ><span
+                  aria-hidden="true"
+                  class="fa-solid fa-circle-plus icon-margin-right"
+                ></span
+                ><span>Våra andra webbplatser</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sökfält -->
+      <div class="header__searcharea-bg">
+        <div class="wrapper header__searcharea">
+          <form role="search" class="header__search-container">
+            <label for="search" class="sr-only">Sök: </label>
+            <input
+              name="q"
+              id="search"
+              type="text"
+              class="header__search-bar--input"
+              placeholder="Vad söker du?"
+              autocomplete="off"
+            />
+            <button class="header__search-bar--button" type="submit">
+              <span>Sök</span>
+              <span
+                aria-hidden="true"
+                class="fa-solid fa-magnifying-glass"
+              ></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- Brödsmulor -->
+    <nav class="breadcrumbs" aria-label="Brödsmulor">
+      <span class="breadcrumbs__label">Du är här:</span>
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a href="#">Startsida</a></li>
+        <li class="breadcrumbs__item"><a href="#">Stöd och omsorg</a></li>
+        <li class="breadcrumbs__item">
+          <a href="#">Resor, transporter och besök</a>
+        </li>
+        <li class="breadcrumbs__item" aria-current="page">Färdtjänst</li>
+      </ol>
+    </nav>
+
+    <!-- Sidinnehåll -->
+    <div class="wrapper content">
+      <!-- Sidofält -->
+      <aside class="sidebar">
+        <nav aria-label="färdtjänst-meny">
+          <ul class="sidebar__page-nav">
+            <li class="sidebar__page-nav--list-item sidebar__page-nav--title">
+              <a
+                href="index.html"
+                class="sidebar__page-nav--link sidebar__page-nav--title-link"
+                ><span>Färdtjänst</span></a
+              >
+            </li>
+            <li class="sidebar__page-nav--list-item">
+              <button
+                onclick="window.location.href = 'logga-in.html'"
+                class="sidebar__page-nav--sign-in"
+              >
+                <span
+                  class="sidebar__page-nav--icon fa-solid fa-unlock"
+                  aria-hidden="true"
+                ></span>
+                <span class="sidebar__page-nav--text">Logga in</span>
+                <span class="sidebar__page-nav--description"
+                  >För att komma åt verktyg för färdtjänst</span
+                >
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Huvudinnehåll -->
+      <main class="main--w60ch">
+        <h1>Färdtjänst</h1>
+        <p class="ingress">
+          Har du svårt att resa med vanlig buss eller tåg på egen hand? Då kan
+          du ansöka om färdtjänst. Färdtjänst är en del av
+          kollektiv&shy;trafiken i Kvarnvik kommun och finns för dig som på
+          grund av en funktions&shy;nedsättning inte kan resa som andra.
+        </p>
+
+        <nav aria-labelledby="innehallsforteckning">
+          <h2 id="innehallsforteckning">Innehåll på sidan</h2>
+          <ul class="content-table">
+            <li><a href="#resa-med-fardtjanst">Resa med färdtjänst</a></li>
+            <li><a href="#resa-rullstol">För dig som använder rullstol</a></li>
+            <li><a href="#kostnad">Vad kostar en resa?</a></li>
+            <li>
+              <a href="#resor-arbete-studier-dagligverksamhet"
+                >Resor till arbete, studier och daglig verksamhet</a
+              >
+            </li>
+            <li><a href="#ledsagare">Ledsagare under resan</a></li>
+            <li><a href="#medresenar">Medresenär</a></li>
+            <li><a href="#ansoka">Så ansöker du om färdtjänst</a></li>
+            <li><a href="#overklaga">Om du inte är nöjd med beslutet</a></li>
+            <li><a href="#boka&resa">Boka och genomför din resa</a></li>
+            <li><a href="#kontakta-handlaggare">Kontakta handläggare</a></li>
+          </ul>
+        </nav>
+
+        <section>
+          <h2 id="resa-med-fardtjanst">Resa med färdtjänst</h2>
+          <p>Du kan ha rätt till färdtjänst om tre villkor är uppfyllda.</p>
+          <ul>
+            <li>
+              Din funktions&shy;nedsättning ska göra det mycket svårt för dig
+              att förflytta dig eller resa med vanlig kollektivtrafik.
+            </li>
+            <li>
+              Den ska vara långvarig, vilket betyder att den varar i minst tre
+              månader.
+            </li>
+            <li>Du ska också vara folkbokförd i Kvarnviks kommun.</li>
+          </ul>
+
+          <h3>Samåkning eller egen bil</h3>
+
+          <p>
+            När du bokar färdtjänst kan du resa på två olika sätt: genom
+            samåkning eller med egen bil.
+          </p>
+
+          <p>
+            Samåkning är det vanligaste alternativet. Det innebär att du delar
+            bilen med andra resenärer. Resan kan ta lite längre tid eftersom
+            bilen kan stanna för att hämta eller lämna andra på vägen. Fördelen
+            är att detta är det billigaste sättet att resa med färdtjänst.
+          </p>
+
+          <p>
+            Du kan också välja att resa ensam i en egen bil. Då behöver du säga
+            till om detta redan när du bokar resan. Att resa med egen bil kostar
+            mer än samåkning.
+          </p>
+
+          <h3>Egen bil efter särskild prövning</h3>
+
+          <p>
+            Om din funktionsnedsättning gör att du måste resa i egen bil kan du
+            ansöka om ett särskilt tillstånd. En handläggare utreder ditt behov.
+            I ansökan behöver du skicka med ett medicinskt utlåtande från vården
+            som beskriver varför du inte kan samåka.
+          </p>
+
+          <p>
+            Observera att färdtjänsten inte kan erbjuda särskilda allergibilar
+            eller fordon som är helt fria från pälsdjur eller dofter.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="resa-rullstol">För dig som använder rullstol</h2>
+
+          <p>
+            Om du sitter kvar i din rullstol under resan är det viktigt att
+            rullstolen är godkänd för biltransport. Det är ditt ansvar att
+            rullstolen är trafiksäker och går att spänna fast ordentligt i
+            fordonet.
+          </p>
+
+          <p>
+            Om du behöver hjälp i trappor med en trappklättrare måste rullstolen
+            passa i utrustningen. Manuella rullstolar som kommer från
+            Hjälpmedelscentralen fungerar oftast bra.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="kostnad">Vad kostar en resa?</h2>
+          <p>
+            Du betalar en egenavgift för varje resa. Avgiften beror på hur många
+            zoner du reser genom och på om du är vuxen, student eller
+            skolungdom. Du får alltid en faktura hemskickad och betalar inte
+            något direkt till föraren.
+          </p>
+
+          <picture>
+            <source srcset="images/fardtjanst-zoner.webp" />
+            <img
+              src="images/fardtjanst-zoner.png"
+              alt="Karta över Värmland uppdelad i 5 reszoner"
+              class="content-image"
+              width="500"
+              height="700"
+            />
+          </picture>
+
+          <div class="responsive-table">
+            <table class="price-table">
+              <tr>
+                <th>Zon</th>
+                <th>Vuxen</th>
+                <th>Student</th>
+                <th>Skolungdom</th>
+              </tr>
+              <tr>
+                <td>Kvarnvik kommun</td>
+                <td>35 kr</td>
+                <td>30 kr</td>
+                <td>22 kr</td>
+              </tr>
+              <tr>
+                <td>1 zon</td>
+                <td>50 kr</td>
+                <td>45 kr</td>
+                <td>32 kr</td>
+              </tr>
+              <tr>
+                <td>2 zoner</td>
+                <td>70 kr</td>
+                <td>65 kr</td>
+                <td>45 kr</td>
+              </tr>
+              <tr>
+                <td>3 zoner</td>
+                <td>105 kr</td>
+                <td>98 kr</td>
+                <td>70 kr</td>
+              </tr>
+              <tr>
+                <td>4 zoner</td>
+                <td>140 kr</td>
+                <td>125 kr</td>
+                <td>90 kr</td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="resor-arbete-studier-dagligverksamhet">
+            Resor till arbete, studier och daglig verksamhet
+          </h2>
+          <p>
+            Om du använder färdtjänst för att resa till arbete eller studier kan
+            du ansöka om arbetsresor. Då betalar du ett fast månadspris i
+            stället för per resa. Priset är detsamma som ett månadskort i den
+            vanliga kollektivtrafiken. Beslutet gäller i högst ett år och
+            därefter behöver du ansöka igen. Du kan inte få arbetsresor om du
+            redan har andra bidrag för dina resor.
+          </p>
+
+          <h3>Resor till arbete</h3>
+          <p>
+            För resor till arbete krävs att du har ett avlönat arbete, antingen
+            som anställd eller egen företagare. Du får resa till och från jobbet
+            två gånger per arbetsdag. Resan går normalt mellan ditt hem och din
+            arbetsplats. Om du har delad tur eller flera arbetsplatser kan fler
+            resor beviljas. Resor som sker inom arbetet, till exempel till
+            utbildning eller möten, räknas som tjänsteresor och ska betalas av
+            din arbetsgivare.
+          </p>
+
+          <h3>Resor till studier</h3>
+          <p>
+            För resor till studier kan du få lägre avgift om du studerar SFI
+            eller en utbildning som ger rätt till studiemedel från CSN. Du får
+            då resa till och från studierna två gånger per studiedag. Studerar
+            du på universitetet kan du även resa mellan olika institutioner
+            under dagen om det behövs.
+          </p>
+
+          <h3>Resor till daglig verksamhet</h3>
+          <p>
+            Om du har beslut om daglig verksamhet har du rätt till omsorgsresor.
+            Dessa resor är gratis. Du ansöker genom att kryssa i rutan för
+            omsorgsresor i din färdtjänstansökan och skriva namnet på din
+            dagliga verksamhet. Tillståndet gäller lika länge som ditt
+            färdtjänsttillstånd.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="ledsagare">Ledsagare under resan</h2>
+          <p>
+            Om din funktionsnedsättning gör att du behöver hjälp i bilen eller
+            vid hämtning och lämning kan du ansöka om ledsagare. Ledsagaren
+            hjälper dig under själva resan och ska alltid stiga på och av vid
+            samma adress som du.
+          </p>
+
+          <p>
+            När du har fått tillstånd är det ditt ansvar att ordna vem som ska
+            vara din ledsagare. Om du behöver mer än en ledsagare måste du göra
+            en särskild ansökan och skicka med ett medicinskt utlåtande som
+            styrker behovet.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="medresenar">Medresenär</h2>
+          <p>
+            Om du inte har beslut om ledsagare kan du ändå ta med dig en
+            medresenär. Ni ska då stiga på och av vid samma adress och
+            medresenären betalar samma avgift som du.
+          </p>
+
+          <p>
+            Barn upp till 12 år reser gratis i mån av plats, även om barnet
+            behöver bilbarnstol. Du kan inte beställa en större bil än vad ditt
+            färdtjänsttillstånd tillåter enbart för att få plats med fler
+            passagerare.
+          </p>
+
+          <p>
+            Om du har bokat egen bil får en medresenär följa med utan extra
+            kostnad. Fler medresenärer betalar vanlig avgift.
+          </p>
+
+          <p>
+            Sällskapsdjur får tas med om de transporteras i bur eller väska.
+            Eftersom djur inte får samåka med andra resenärer måste du då boka
+            egen bil, vilket innebär en högre kostnad.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="ansoka">Så ansöker du om färdtjänst</h2>
+          <div class="download-file">
+            <span class="download-file__icon fa-regular fa-file"></span
+            ><span class="download-file__text"
+              ><a href=""
+                >Ansökningsblankett för färdtjänst (PDF, 320KB)</a
+              ></span
+            >
+          </div>
+
+          <p>
+            <strong>Skickas din ansökan till:</strong><br />
+            Kvarnvik Kommun<br />
+            Administrativa staben<br />
+            686 80 Kvarnvik
+          </p>
+
+          <p>
+            Om du inte kan skriva ut blanketten finns den att hämta i
+            receptionen i kommunhuset, på Kvarnvik bibliotek och på
+            vårdcentralen i Kvarnvik.
+          </p>
+
+          <p>
+            Om du söker färdtjänst för första gången måste du skicka med ett
+            medicinskt utlåtande. Det ska beskriva din funktionsnedsättning och
+            varför du behöver färdtjänst. Du kan inte skriva intyget själv. Det
+            ska fyllas i av vårdpersonal, till exempel läkare, sjuksköterska,
+            fysioterapeut eller arbetsterapeut.
+          </p>
+
+          <div class="download-file">
+            <span class="download-file__icon fa-regular fa-file"></span
+            ><span class="download-file__text"
+              ><a href=""
+                >Blankett för läkarutlåtande för ansökan om färdtjänst (PDF,
+                320KB)</a
+              ></span
+            >
+          </div>
+        </section>
+
+        <section>
+          <h2 id="overklaga">Om du inte är nöjd med beslutet</h2>
+          <p>
+            Om du får avslag på din ansökan kan du överklaga beslutet.
+            Tillsammans med beslutet får du information om hur du går tillväga.
+            Du har tre veckor på dig att överklaga från den dag du tagit del av
+            beslutet.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="boka&resa">Boka och genomför din resa</h2>
+          <p>
+            Du bokar din resa genom beställningscentralen på telefon 0771-32 32
+            00 eller via Kvarnvik kommuns webbtjänst för färdtjänst.
+            Färdtjänsten kör dygnet runt. Boka gärna i god tid, men senast 30
+            minuter innan du vill resa.
+          </p>
+
+          <p>
+            När du bokar får du veta vilken tid bilen kommer. Var redo vid den
+            tiden, eftersom bilen kan komma några minuter tidigare. Du behöver
+            inte visa något färdtjänstkort, men du ska kunna visa legitimation
+            för föraren.
+          </p>
+
+          <p>
+            Föraren har tystnadsplikt och vet inte varför du har färdtjänst.
+            Eftersom alla behov inte syns är det viktigt att du redan vid
+            bokningen berättar om du behöver extra hjälp, till exempel stöd fram
+            till porten.
+          </p>
+
+          <p>
+            Du får ta med dina hjälpmedel och upp till tre kassar. Tala om vid
+            bokningen vad du ska ha med dig.
+          </p>
+
+          <p>
+            Under resan bestämmer föraren vilken väg som körs, utifrån trafik
+            och planering. Eftersom samåkning är vanligt kan bilen ta omvägar.
+            Du måste använda bilbälte under hela resan. Resan går direkt till
+            den adress du har bokat och det är inte möjligt att stanna för
+            ärenden längs vägen.
+          </p>
+
+          <p>
+            Efter resan får du en faktura hemskickad. Du betalar inget direkt i
+            bilen.
+          </p>
+        </section>
+
+        <section class="info-box">
+          <h2 id="kontakta-handlaggare">Kontakta handläggare</h2>
+          <p>
+            Om du har frågor om ansökningsprocessen eller om ditt tillstånd till
+            färdtjänst kan du kontakta handläggare.
+          </p>
+
+          <p>
+            <strong>Telefon:</strong> 0833-162 60, vardagar 9–12.<br />
+            <strong>E-post:</strong> fardtjanst@kvarnvik.se <br />
+            <strong>Besöksadress:</strong> Älvgatan 36, Kvarnvik (endast
+            förbokade besök)
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="wrapper footer-row">
+        <div class="footer__popular-functions">
+          <h3>Populära funktioner</h3>
+          <div class="footer__content-links">
+            <a href="">Öppettider och kontakt</a>
+            <a href="">Självservice, e-tjänster</a>
+            <a href="">Lediga jobb i Kvarnvik kommun</a>
+            <a href="">Kalender, det händer i Kvarnvik</a>
+            <a href="">A portal for new arrivals</a>
+            <a href="">Tyck till eller lämna förslag</a>
+          </div>
+        </div>
+
+        <div class="footer__contact">
+          <h3>Hitta oss på</h3>
+          <div class="footer__content-links">
+            <a href="">Nyhetsbrevet Nyfiken på Kvarnvik</a>
+            <a href="">Kvarnvikbsbloggen</a>
+            <a href="">Facebook</a>
+            <a href="">Instagram</a>
+            <a href="">YouTube</a>
+            <a href="">Kommunens intranät Bron</a>
+          </div>
+        </div>
+
+        <div class="footer__about">
+          <h3>Mer om Kvarnvik kommun</h3>
+          <div class="footer__content-links">
+            <a href="">Leva i Kvarnvik</a>
+            <a href="">Politik och demokrati</a>
+            <a href="">Budget och årsredovisningar</a>
+            <a href="">Hållbarhetsarbete i kommunen</a>
+            <a href="">Om webbplatsen</a>
+            <a href="">Cookieinställningar</a>
+            <a
+              href="tillganglighet.html"
+              class="footer__content-links--accessibility"
+              >Tillgänglighetsredogörelse</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Botten av sidfot -->
+      <div class="footer__bottom-row--green-bg">
+        <div class="wrapper footer__bottom-row">
+          <div class="footer__bottom-row--logo">
+            <img
+              src="images/kvarvik_logo-vit.svg"
+              alt=""
+              width="300"
+              height="80"
+              class="footer__bottom-row--logo-image"
+            />
+          </div>
+
+          <div class="footer__bottom-row--vision">
+            <span
+              >I Kvarnvik har vi vattnet i ryggen, skogen runt knuten och
+              blicken framåt. Så lyder visionen för kommunstrategin 2025-2040,
+              som visar vägen för hur vi vill att Kvarnviks kommun ska
+              utvecklas.</span
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

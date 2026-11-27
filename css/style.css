@@ -1,0 +1,1821 @@
+/* ==========================================================================
+   Sidinställingar
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans Display", sans-serif;
+    font-size: 1.063rem;
+    line-height: 1.6;
+    color: #333;
+    overflow-wrap: break-word;
+}
+
+
+/* Rubriker, brödtext och ingress
+   ========================================================================== */
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1 {
+    font-family: "Noto Serif", serif;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.4;
+    color: #333;
+    margin-bottom: 0.8rem;
+}
+
+h2 {
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 700;
+    font-size: 1.813rem;
+    line-height: 1.3;
+    color: #333;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    scroll-margin-top: 10vh;
+}
+
+h3 {
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.4em;
+    color: #333;
+    margin-top: 1.8em;
+    margin-bottom: 0.6em;
+}
+
+p {
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 400;
+    font-size: 1.125rem;
+    line-height: 1.6em;
+    color: #333;
+    margin: 0 0 1.2em 0;
+    
+}
+
+p:has(+ ul) {
+    margin-bottom: 0.3em;
+}
+
+.ingress {
+    font-family: "Noto Serif", serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    line-height: 1.5em;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+/* Länkar och tabbning
+   ========================================================================== */
+
+a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.1rem;
+    text-underline-offset: 0.15em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #328cf3;
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+
+/* Generella sidelement
+   ========================================================================== */
+
+.wrapper {
+    width: 100%;
+    max-width: 100rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 0 40px;
+}
+
+.icon-margin-right {
+    margin-right: 8px;
+}
+
+.icon-margin-left {
+    margin-right: 8px;
+}
+
+
+.icon-margin-right-xs {
+    margin-right: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.responsive-table {
+    overflow-x: auto;
+}
+
+/* Knappar */
+.button--white {
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #333;
+    color: #333;
+    padding: 0.7em 0.9em;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.button--white:hover {
+    background-color: #2B5F26;
+    color: #fff;
+}
+
+.button--green-xs {
+    align-items: center;
+    background-color: #2B5F26;
+    border: 1px solid #2B5F26;
+    color: #fff;
+    padding: 0.7em 0.9em;
+    white-space: nowrap;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.button--green-xs:hover {
+    background-color: #333;
+    border: 1px solid #333;
+}
+
+.button--orange {
+    align-items: center;
+    background-color: #F8AF1A;
+    color: #333;
+    padding: 1em 1.3em;
+    white-space: nowrap;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 1px solid #fff;
+    cursor: pointer;
+}
+
+.button--orange:hover {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #F8AF1A;
+}
+
+.button--green {
+    background-color: #2B5F26;
+    color: #fff;
+    padding: 0.8em 1.3em;
+    border: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    cursor: pointer;
+}
+.button--green:hover {
+    background-color: black;
+}
+
+.button--grey {
+    background-color: #5E5D53;
+    color: #fff;
+    padding: 0.8em 1.3em;
+    border: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    cursor: pointer;
+}
+.button--grey:hover {
+    background-color: black;
+}
+
+@media (max-width: 500px) {
+    .button--white {
+        margin: 0.3em;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .button--green-xs {
+        margin: 0.3em;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .button--green {
+        margin: 0.3em;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .button--grey {
+        margin: 0.3em;
+    }
+}
+
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+/* Länkutseende för header */
+header a, a:visited {
+    color: currentColor;
+    text-decoration: none;
+}
+header a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.1rem;
+}
+
+/* Verkygsfält i header (top-bar)
+   ========================================================================== */
+
+.top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    margin-top: 20px;
+    color: #000;
+    gap: 30px;
+}
+
+.top-bar__link {
+    display: flex;
+    gap: 5px;
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 300;
+    font-size: 0.938rem;
+    line-height: 2.4rem;
+    letter-spacing: .025em;
+    align-items: center;
+    color: #000;
+    cursor: pointer;
+}
+
+.top-bar__link--back {
+    margin-right: auto;
+    color: #000;
+}
+
+.top-bar__logo {
+    display: none;
+    width: 130px;
+    height: 60px;
+    margin-right: auto;
+}
+
+/* Logotyp och huvudmeny (header__main)
+   ========================================================================== */
+
+.header__main {
+    margin-top: 30px;
+}
+
+.header__logo--primary {
+    display: flex;
+    flex-basis: 17%;
+    max-width: 17%;
+    height: 100%;
+    align-items: center;
+    margin: 30px 0 30px 0;
+}
+.header__logo-img {
+    max-width: 100%;
+    height: auto;
+}
+
+.header__logo-link {
+    display: block;
+    width: 180px;
+    height: 65px;
+}
+
+.header__mobile-utility {
+    display: none;
+    flex-basis: 50%;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    padding: 0px;
+    gap: 2px;
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.8rem;
+}
+
+.header__nav {
+    display: flex;
+    align-items: flex-end; 
+    flex-basis: 83%;
+    max-width: 83%;
+}
+
+.header__nav-list {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+    list-style-type: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    font-size: 0.938rem;
+    color: #333;
+}
+
+.header__nav-item a{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    min-height: 105px;
+    height: auto;
+    padding: 1.25rem;
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 500;
+}
+
+.header__nav-item--active {
+    background-color: #2B5F26;
+    color: #fff;
+    text-decoration: none;
+}
+
+.header__nav-link:hover {
+    background-color: #C0DDB7;
+    color: #000; 
+    text-decoration: none;
+    transition: background-color 0.3s ease-in;
+}
+
+/* Mobilmeny
+   ========================================================================== */
+   
+.mobile-nav {
+    display: none;
+    position: relative;
+}
+
+.mobile-nav__button-area {
+    flex-basis: 50%;
+}
+
+.mobile-nav__button {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: #2B5F26;
+    border: 0;
+    padding: 1rem;
+    min-height: 3rem;
+    color: #fff;
+    font-size: 0.938rem;
+    cursor: pointer;
+}
+
+.mobile-nav__button--search {
+    background-color: #1C4A1B;
+}
+
+#mobile-nav__dropdown-area {
+    position: absolute;
+    top: 100%;         
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.mobile-nav__dropdown {
+    visibility: hidden;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.55s ease, opacity 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-nav__dropdown {
+        transition: none;
+    }
+}
+
+.mobile-nav__dropdown.is-active {
+    display: flex;
+    width: 100%;
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav__dropdown--search {
+    background-color: #1C4A1B;
+}
+
+.header__mobile__search-container {
+    margin: 16px auto;
+    position: relative;
+    width: 90%;
+    height: auto;
+}
+
+.mobile-nav__dropdown-searchbar-input{
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.75rem 1rem;
+    padding-right: 6.5rem;
+    border: 0;
+    font-size: 1rem;
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 300;
+}
+
+.mobile-nav__dropdown-searchbar-input::placeholder {
+    color: #666;
+    font-size: 1rem;
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 300;
+}
+
+.mobile-nav__dropdown-searchbar__button {
+    position: absolute;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    right: 0px;
+    top: 50%;
+    height: 40px;
+    transform: translateY(-50%);
+    border: 0;
+    background-color: #fff;
+    padding: 0 16px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 150%;
+    color: #000;
+    gap: 8px;
+    padding-left: 30px;
+    border-left: 1px solid #ccc;
+}
+
+.mobile-nav__dropdown--menu {
+    background-color: #efefef;
+}
+
+.mobile-nav__dropdown.is-active {
+    display: block;
+}
+
+.mobile-nav__menu {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    background-color: #fff;
+    width: 100%;
+}
+
+.mobile-nav__menu-item {
+    padding: 12px 20px;
+    border-bottom: 1px solid #000;
+}
+
+.mobile-nav__menu-item--active {
+    background-color: #C0DDB7;
+}
+
+.mobile-nav__menu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.mobile-nav__menu-link:hover {
+    text-decoration: none;
+}
+
+.mobile-nav__menu-toolbar {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+    padding: 20px;
+    font-size: 0.938rem;
+    line-height: 1.7rem;
+    color: #333;
+    font-weight: 400;
+}
+
+.mobile-nav__menu-toolbar a {
+    color: #333;
+    text-decoration: none;
+}
+
+/* Sökfält
+   ========================================================================== */
+
+.header__searcharea-bg {
+    width: 100%;
+    background-color: #EFEFEE;
+    border-top: 2px solid #34752D;
+}
+
+.header__searcharea {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.header__search-container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.header__search-bar--input {
+    width: 100%;
+    max-width: 650px;
+    min-height: 3.5rem;
+    padding: 1.25rem;
+    padding-right: 8rem;
+    border: 0;
+    font-size: 1.25rem;
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 300;
+}
+
+.header__search-bar--input::placeholder {
+    color: #666;
+    font-size: 1.25rem;
+    font-family: "Noto Sans Display", sans-serif;
+    font-weight: 300;
+}
+
+.header__search-bar--button {
+    position: absolute;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    right: 14px;
+    top: 50%;
+    height: 45px;
+    transform: translateY(-50%);
+    border: 0;
+    background-color: #fff;
+    padding: 0 16px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 150%;
+    color: #333;
+    gap: 8px;
+    padding-left: 30px;
+    border-left: 1px solid #ccc;
+}
+
+/* Brytpunkter 1100 - 1300 för header-blocket */
+@media (min-width: 1100px) and (max-width: 1300px) {
+    .top-bar {
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    .top-bar__link {
+        font-size: 0.875rem;
+    }
+
+    .top-bar__logo{
+        display: block;
+    }
+
+    .top-bar__link--back {
+        display: block;
+        margin-right: unset;
+    }
+
+    .header__main {
+    margin-top: 10px;
+    }
+
+    .header__logo--primary {
+        display: none;
+    }
+
+    .header__nav {
+        display: flex;
+        align-items: flex-end; 
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    .mobile-nav {
+        display: none;
+    }
+}
+
+/* Brytpunkter -> 1100 för header-blocket */
+@media (max-width: 1100px){
+    .wrapper {
+    padding: 0 20px;
+    }
+
+    .top-bar {
+        margin-top: 10px;
+    }
+
+    .top-bar__link--back {
+        font-size: 0.9rem;
+    }
+
+    .top-bar__link--utility {
+        display: none;
+    }
+
+    .header__top__mobile-top-links {
+        display: flex;
+    }
+
+    .header__main {
+        margin-top: 10px;
+        border-bottom: 0;
+    }
+
+    .header__nav {
+        display: none;
+    }
+
+    .header__logo--primary {
+        flex-basis: 50%;
+        max-width: 50%;
+        max-height: 70px;
+        align-items: center;
+        margin: 10px 0 10px 0;
+    }
+
+    .header__mobile-utility {
+        display: flex;
+    }
+
+   .mobile-nav {
+        display: flex;
+   }
+
+    .header__searcharea {
+        display: none;
+    }
+
+    .header__searcharea-bg {
+        border-top: 0;
+    }
+}
+
+/* ==========================================================================
+   Brödsmulor
+   ========================================================================== */
+
+.breadcrumbs {
+    max-width: 100rem;
+    margin: 0.5em auto;
+    padding: 1rem 40px;
+    display: flex;
+    gap: 8px;
+}
+
+.breadcrumbs a, 
+.breadcrumbs a:visited {
+    color: #000;
+    text-decoration: underline;
+}
+
+.breadcrumbs__label {
+    font-weight: 700;
+}
+
+.breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style-type: none;
+    font-size: 1.063rem;
+    font-weight: 500;
+}
+.breadcrumbs__item {
+    margin-left: 0 !important;
+}
+
+.breadcrumbs__item:not(:last-child)::after {
+     content: " / ";
+}
+
+/* Brytpunkter -> 1100 för brödsmulor */
+@media (max-width: 1100px) {
+    .breadcrumbs {
+    padding: 1rem 1.25rem;
+    }
+
+    .breadcrumbs__list {
+        font-size: 1rem;
+    }
+
+    .breadcrumbs__label {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Sidinnehåll
+   ========================================================================== */
+
+.content{
+    padding: 3rem 2rem;
+    gap: 4em;
+}
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+
+.sidebar {
+    flex-basis: 25%;
+}
+
+.sidebar__page-nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 5px;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar__page-nav--list-item {
+    display: flex;
+    flex-grow: 1;
+    background-color: #efefee;
+    color: #000;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.sidebar__page-nav--link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    gap: 10px;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.sidebar__page-nav--list-item:hover {
+    background-color: #cfe8c7;
+    color:#000;
+}
+
+.sidebar__page-nav--list-item-active {
+    background-color: #cfe8c7;
+    color:#000;
+}
+
+.sidebar__page-nav--title {
+    background-color: #2b5f26;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.sidebar__page-nav--sign-in {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 4px;
+    padding: 6rem 1.5rem;
+    border: 0;
+    background-color: #efefee;
+    text-align: left;
+    cursor: pointer;
+    align-items: center;
+    color: #333;
+}
+
+.sidebar__page-nav--sign-in:hover {
+    background-color: #C0DDB7;
+    color: #333;
+    transition: background-color 0.3s ease-in;
+}
+
+.sidebar__page-nav--sign-in--active {
+    background-color: #C0DDB7 !important;
+    color: #333;
+}
+
+.sidebar__page-nav--icon {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    grid-row: 1 / span 2;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.sidebar__page-nav--text {
+    display: flex;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.sidebar__page-nav--description {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #333;
+}
+
+/* Brytpunkter 1100px - 850px för sidinnehåll */
+@media (max-width: 1100px) and (min-width: 851px) {
+    .content {
+        flex-direction: column;
+        gap: 2em;
+        padding: 2rem 1.25rem;
+    }
+
+    .sidebar__page-nav {
+    flex-direction: row;
+    }
+
+    .sidebar__page-nav--sign-in {
+        display: flex;
+        padding: 0.8rem 1.5rem;
+        align-content: center;
+    }
+
+    .sidebar__page-nav--description {
+        align-self: center;
+    }
+
+}
+
+/* Brytpunkter -> 850px för sidinnehåll */
+@media (max-width: 850px) {
+    .content {
+        flex-direction: column;
+        gap: 2em;
+        padding: 2rem 1.25rem;
+    }
+
+    .sidebar__page-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar__page-nav--list-item:not(:first-child) {
+        flex-basis: 45%;
+    }
+
+    .sidebar__page-nav--title {
+        flex-basis: 100%;
+    }
+
+    .sidebar__page-nav--sign-in {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 1rem 1.5rem;
+        align-content: center;
+    }
+
+    .sidebar__page-nav--description {
+        align-self: center;
+    }
+
+}
+
+/* ==========================================================================
+   Huvudinnehåll
+   ========================================================================== */
+
+main {
+    flex-basis: 75%;
+    padding-top: 1rem;
+}
+
+.main--w60ch {
+    max-width: 60ch;
+}
+
+.main--w80ch {
+    max-width: 80ch;
+}
+
+/* Länkar och listor huvudinnehåll*/
+main a,
+main a:visited {
+    color: #0B52A2;
+}
+
+main a:hover {
+    text-decoration: none;
+}
+
+
+main ul {
+    margin-bottom: 1.5rem;
+    max-width: 65ch; 
+    color: #333;
+}
+
+main li {
+    margin-left: 2.5rem;
+    margin-bottom: 0.5em;
+}
+
+
+/* Contentbox
+   ========================================================================== */
+.contentbox {
+    width: 100%;
+    border: 1px solid #333;
+    padding: 1.5em;
+    margin: 1.875em 0;
+    position: relative;
+}
+
+.contentbox h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+.contentbox h3 {
+    margin-top: 1em;
+    margin-bottom: 0.2em;
+    font-size: 1.1rem;
+}
+
+.contentbox__flexbox {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.contentbox__flexitem--full {
+    flex-basis: 100%;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+.contentbox__flexitem--2 {
+    flex-basis: calc(50% - 10px);
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+.contentbox__flexitem--3 {
+    flex-basis: calc(33% - 14px);
+    box-sizing: border-box;
+}
+
+.contentbox__flexitem--4 {
+    flex-basis: calc(25% - 15px);
+    box-sizing: border-box;
+}
+
+.contentbox__flexitem--3of4 {
+    flex-basis: calc(75% - 10px);
+    box-sizing: border-box;
+}
+
+.flexitem--margin-bottom {
+    margin-bottom: 0.8em;
+}
+
+.contentgrid {
+    width: 100%;
+    border: 1px solid #333;
+    padding: 1.5em;
+    margin: 1.3em 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    grid-column-gap: 0px;
+    grid-row-gap: 0.2em;
+    grid-column-gap: 0.5em;
+    align-items: center;
+}
+
+.contentgrid__icon {
+    grid-row: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+@media (max-width: 750px) {
+    .contentbox {
+    padding: 1em;
+    }
+
+    .contentbox__flexbox {
+        flex-direction: column;
+    }
+
+    .contentgrid {
+        padding: 1em;
+    }
+}
+
+
+/* Startsida för färdtjänst
+   ========================================================================== */
+
+/* Innehållsförteckning */
+.content-table {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.content-table li {
+    margin-left: 0;
+    margin-bottom: 1rem;
+}
+
+/* Bilder för startsida */
+.content-image {
+    max-width: 60ch;
+    width: 100%;
+    height: auto;
+}
+
+/* Nerladdningsbar fil */
+.download-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.download-file__icon {
+    font-size: 3rem;
+} 
+
+.download-file__text {
+    font-size: 1.1rem;
+} 
+
+/* Tabellutseende */
+table.price-table {
+    width: 100%;
+    background-color: #EFEFEF;
+    border: 2px solid #fff;
+    margin: 20px 0;
+}
+
+table.price-table, 
+table.price-table th, 
+table.price-table td {
+  border: 3px solid white;
+  border-collapse: collapse;
+}
+
+table.price-table th {
+    background-color: #C0DDB7;
+    font-weight: 500;
+    padding: 5px;
+}
+
+table.price-table td {
+    padding: 5px;
+    text-align: center;
+}
+
+/* Infobox */
+.info-box {
+    background-color: #C0DDB7;
+    padding: 2rem;
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+.info-box h2 {
+    margin-top: 0;
+}
+
+.info-box p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Inloggningssida
+   ========================================================================== */
+
+/* Inloggningsknapp */
+.login-field {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+}
+
+.login-field__login-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-basis: 50%;
+    gap: 15px;
+    padding: 2em 2em;
+    border: 0;
+    background-color: #efefef;
+    color: #333;
+}
+.login-field__login-button > * {
+    color: #333;
+}
+
+.login-field__login-button:hover {
+    background-color: #C0DDB7;
+}
+
+.login-field__image {
+    max-width: 4em;
+    width: 100%;
+    height: auto;
+}
+.login-field__title {
+    margin-top: 0.5em;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.login-field__text {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+ /* Ihopfällbar text / Accordion */
+details {
+    border-bottom: 1px solid #ccc;
+    padding: 0.5em 0;
+}
+details p {
+    font-size: 1rem;
+}
+
+summary {
+    position: relative;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0.5em 0;
+    list-style: none;
+    cursor: pointer;
+    padding-right: 2.5em;
+}
+
+summary::marker, 
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "\f067"; 
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 0.5em;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+details[open] summary::after {
+    content: "\f068";
+    transform: translateY(-50%) rotate(180deg);
+}
+
+@media (max-width: 500px) {
+    .login-field {
+        flex-direction: column;
+    }
+}
+
+/* Sida för bokning av resa
+   ========================================================================== */
+.title-wrapper {
+    display: flex; 
+    justify-content:space-between; 
+    align-items: center; 
+}
+
+@media (max-width: 750px) {
+    .title-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    }
+}
+
+.booking__checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    border: 1px solid #D0D0D0;
+    padding: 0.6em 1em;
+}
+
+.booking__saved-travels {
+    flex-wrap: wrap;
+    border: 0;
+}
+
+.booking__saved-button {
+    background-color: #C0DDB7;
+    border: 0;
+    padding: 0.7em 1.3em;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #333;
+    margin-right: 4px;
+    margin-bottom: 8px;
+    transition: font-weight 300ms ease;
+}
+.booking__saved-button:hover {
+    font-weight: 700;
+}
+
+#return-area {
+    display: none;
+}
+
+.booking__aid {
+    margin-top: 15px;
+}
+
+.booking input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.9em 0.9em 0.9em 2.5em;
+    border: 1px solid #D0D0D0;
+    background-color: #f9f9f9;
+    color: #333;
+    font-size: 1rem;
+}
+
+.booking input:disabled {
+    background-color: #e4e4e4;
+}
+
+.booking input[type="date"],
+.booking input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    min-height: 3.1rem;
+}
+
+.booking select {
+    padding: 0.8em 1em;
+    border: 1px solid #D0D0D0;
+    background-color: #f9f9f9;
+    color: #333;
+    font-size: 1rem;
+    margin-right: 0.5em;
+}
+
+.booking input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    border: 1px solid #D0D0D0;
+}
+
+.booking textarea {
+    width: 100%;
+    height: 8em;
+    padding: 0.5em;
+    color: #333;
+    font-family: "Noto Sans Display", sans-serif;
+    font-size: 1rem;
+    border: 1px solid #D0D0D0;
+    background-color: #f9f9f9;
+}
+
+.booking textarea::placeholder {
+    color: #5E5D53;
+}
+
+.form-wrap {
+    position: relative;
+}
+
+.form-icon {
+    position: absolute;
+    top: 0.7em;
+    left: 0.5em;
+    font-size: 1.2em;
+    color: #8e8d8d;
+}
+
+/* Sida för mina resor
+   ========================================================================== */
+
+.travels__preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #2B5F26;
+    color: #fff;
+    padding: 20px;
+}
+
+.travels__travelinfo {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 0.5em;
+}
+
+.travels__upcoming {
+    display: flex;
+    background-color: #EFEFEF;
+    margin-bottom: 1em;
+}
+
+.travels__upcoming:last-child {
+    margin-bottom: 0;
+}
+
+.travelinfo__date {
+    position: relative;
+    padding-left: 1em;
+}
+
+.travelinfo__date::before {
+    content: "\f133"; 
+    font-family: "Font Awesome 5 Free";
+    font-size: 0.8rem;
+    font-weight: 900;
+    position: absolute;
+    left: 0em;
+    top: 0.3em;
+}
+
+.travelinfo__adress {
+    position: relative;
+    padding-left: 1em;
+}
+
+.travelinfo__adress::before {
+    content: "\f3c5"; 
+    font-family: "Font Awesome 5 Free";
+    font-size: 0.8rem;
+    font-weight: 900;
+    position: absolute;
+    left: 0em;
+    top: 0.3em;
+}
+.travelinfo__arrow {
+    font-size: 0.8rem;
+}
+
+.travelinfo__aid {
+    position: relative;
+    padding-left: 1em;
+}
+
+.travelinfo__aid::before {
+    content: "\f29a"; 
+    font-family: "Font Awesome 5 Free";
+    font-size: 0.8rem;
+    font-weight: 900;
+    position: absolute;
+    left: 0em;
+    top: 0.3em;
+}
+
+.travels__buttons {
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 20px 20px 20px 0;
+}
+
+.travels__buttons > button {
+    width: 100%;
+}
+
+/* Tabell återkommande resor */
+.reacurrent-journey--table {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: separate;
+    border-spacing: 4px;
+    background-color: #fff;;
+    margin-top: 1em;
+    font-size: 1rem;
+    empty-cells: hide;
+}
+
+.reacurrent-journey--table th,
+.reacurrent-journey--table td {
+    border: 1px solid #D0D0D0;
+    padding: 6px 12px;
+    font-size: 1.1rem;
+    background: #EFEFEE;
+}
+
+.reacurrent-journey--table thead th {
+    background: #ffffff;
+    font-weight: 600;
+}
+
+.reacurrent-journey--table tbody th {
+    background: #ffffff;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.reacurrent-journey__buttons {
+    margin-left: 4px;
+}
+
+.reacurrent-journey__buttons > button {
+    margin-right: 8px;
+    margin-top: 10px;
+}
+
+/* Tabell tidigare resor */
+table.travel-history {
+    width: 100%;
+    background-color: #EFEFEF;
+    border: 2px solid #fff;
+}
+
+table.travel-history, 
+table.travel-history th, 
+table.travel-history td {
+  border: 3px solid white;
+  border-collapse: collapse;
+}
+
+table.travel-history th {
+    background-color: #C0DDB7;
+    font-weight: 700;
+    padding: 5px;
+    text-align: left;
+    font-weight: 600;
+}
+
+table.travel-history td {
+    padding: 5px;
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    .travels__upcoming {
+        flex-direction: column;
+    }
+
+    .travels__preview {
+        flex-direction: row;
+        padding: 10px;
+    }
+    .preview__time::before {
+        content: ", ";
+    }
+
+    .travels__buttons {
+        flex-direction: column;
+        margin: 0;
+        gap: 10px;
+        padding: 0px 20px 20px 20px;
+    }
+}
+
+/* Sida för bokning av återkommande resor
+   ========================================================================== */
+
+.reacurrent-frequency-input {
+    width: 100%;
+}
+
+.day-row {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5em;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 500px) {
+    .day-row {
+        grid-template-columns: 1fr; /* Ändrar till en kolumn per rad */
+    }
+}
+
+.day-label {
+    display: flex;
+    align-items: center;
+    padding: 0.6em;
+    gap: 0.5em;
+    border: 1px solid #D0D0D0;
+}
+
+.day-row:not(:has(input[type="checkbox"]:checked)) .time-input {
+    background: #ccc;
+    pointer-events: none;
+}
+
+
+/* Sida för mitt konto
+   ========================================================================== */
+.account__profile-picture {
+    width: 180px;
+    height: auto;
+}
+
+.account__profileinfo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.account__manager {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 750px) {
+    .account__manager {
+    justify-content: flex-start;
+}
+}
+
+.account__manager-img {
+    width: 150px;
+    height: auto;
+}
+
+.addfavourite {
+    margin-top: 1em;
+}
+
+.favourite {
+    color:#2b5f26;
+    font-size: 0.9rem;
+}
+
+.aid-list {
+    font-size: 0.9rem;
+}
+
+.fav input {
+    width: 100%;
+    padding: 0.9em;
+    border: 1px solid #D0D0D0;
+    background-color: #EFEFEE;
+    color: #333;
+    font-size: 1rem;
+}
+
+/* Sida för tillgänglighetsredogörelse
+   ========================================================================== */
+
+.tillganglighet fieldset {
+    border: none;
+    margin-bottom: 1em;
+}
+
+.tillganglighet legend {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.3em;
+}
+
+.tillganglighet input[type='text'],
+.tillganglighet input[type='email'],
+.tillganglighet input[type='tel'] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 25em;
+    padding: 0.9em;
+    border: 1px solid #D0D0D0;
+    background-color: #f9f9f9;
+    color: #333;
+    font-size: 1rem;
+}
+
+.tillganglighet textarea {
+    width: 100%;
+    height: 8em;
+    padding: 0.5em;
+    color: #333;
+    font-family: "Noto Sans Display", sans-serif;
+    font-size: 1rem;
+    border: 1px solid #D0D0D0;
+    background-color: #f9f9f9;
+}
+
+/* ==========================================================================
+   Sidfot
+   ========================================================================== */
+
+.footer {
+    border-top: 2px solid #2B5F26;
+    margin-top: 4rem;
+    width: 100%;
+    color: #333;
+}
+
+footer a, a:visited {
+    color: currentColor;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer h3 {
+    font-family: "Noto Serif", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 2.25;
+    color: #333;
+}
+
+footer h3::after {
+    content: "";
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    width: 130px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+footer a, footer a:visited {
+    color: #333;
+    font-size: 1.063rem;
+    line-height: 1.8rem;
+    font-weight: 500;
+}
+
+/* Footer länkar
+   ========================================================================== */
+
+.footer-row {
+    display: flex;
+    justify-content: center;
+    padding: 4rem 1.5rem 3rem 1.5rem;
+}
+
+.footer__popular-functions,
+.footer__contact,
+.footer__about {
+    flex: 0 0 33.333%;
+    box-sizing: border-box;
+    padding: 0 20px;
+}
+
+.footer__content-links {
+    display: grid;
+    gap: 15px;
+    padding-bottom: 20px;
+    font-size: 18px;
+}
+
+.footer__content-links--accessibility, 
+.footer__content-links--accessibility a, 
+.footer__content-links--accessibility a:visited {
+    color: #0B52A2 !important;
+}
+
+/* Botten av sidfot
+   ========================================================================== */
+
+.footer__bottom-row--green-bg {
+    width: 100%;
+    background-color: #2B5F26;
+}
+
+.footer__bottom-row {
+    max-width: 100rem;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    gap: 5em;
+    color: #fff;
+    font-family: "Noto Serif", serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.875;
+}
+
+.footer__bottom-row--logo-image {
+    width: 14rem;
+}
+
+.footer__bottom-row--vision {
+    max-width: 33em;
+}
+
+/* Brytpunkter för sidfot */
+@media (max-width: 992px) {
+    footer h3 {
+        font-size: 1.25rem;
+    }
+
+    .footer-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer__popular-functions,
+    .footer__contact,
+    .footer__about {
+        width: 80%;
+        max-width: 80%;
+        padding-bottom: 2rem;
+    }
+
+    .footer__content-links {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 40px;
+    }
+
+    .footer__bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 4rem;
+    }
+
+    .footer__bottom-row--logo-image {
+        width: 10rem;
+    }
+}
+
+/* Brytpunkter för sidfot */
+@media (max-width: 600px) {
+    .footer__popular-functions,
+    .footer__contact,
+    .footer__about {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .footer__content-links {
+        grid-template-columns: 1fr;
+        row-gap: 15px;
+    }
+
+    .footer__bottom-row {
+        flex-direction: column;
+    }
+
+    .footer__bottom-row--logo-image {
+        width: 8rem;
+    }
+}
